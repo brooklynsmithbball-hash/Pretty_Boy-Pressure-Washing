@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>P & B's Pressure Washing | Columbia, SC</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a6b;
+    --accent: #2196f3;
+    --accent-bright: #42b8ff;
+    --white: #ffffff;
+    --off-white: #f4f8ff;
+    --text-muted: #8aa0c0;
+    --section-bg: #0d1e38;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(33, 150, 243, 0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--accent-bright);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--white) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+  }
+
+  .nav-cta:hover { background: var(--accent-bright); color: var(--navy) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(33,150,243,0.12) 0%, transparent 70%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 59px,
+        rgba(33,150,243,0.04) 59px,
+        rgba(33,150,243,0.04) 60px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 59px,
+        rgba(33,150,243,0.04) 59px,
+        rgba(33,150,243,0.04) 60px
+      );
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(33, 150, 243, 0.15);
+    border: 1px solid rgba(33, 150, 243, 0.35);
+    color: var(--accent-bright);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 4px;
+    color: var(--white);
+    margin-bottom: 0.3em;
+  }
+
+  .hero h1 span {
+    color: var(--accent-bright);
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 1.2rem auto 2.5rem;
+    line-height: 1.6;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent-bright); color: var(--navy); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent-bright); background: rgba(33,150,243,0.08); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--section-bg);
+    border-top: 1px solid rgba(33,150,243,0.15);
+    border-bottom: 1px solid rgba(33,150,243,0.15);
+    padding: 2.5rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--accent-bright);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 0.3rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 500px;
+    line-height: 1.65;
+    margin-bottom: 3rem;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--section-bg);
+    border: 1px solid rgba(33,150,243,0.15);
+    border-radius: 8px;
+    padding: 1.75rem 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* WHY US */
+  #why {
+    background: var(--section-bg);
+    max-width: 100%;
+    padding: 5rem 2rem;
+    border-top: 1px solid rgba(33,150,243,0.1);
+    border-bottom: 1px solid rgba(33,150,243,0.1);
+  }
+
+  #why .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .why-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .why-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent-bright);
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .why-title {
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+  }
+
+  .why-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center;
+    padding: 6rem 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cta-phone {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    color: var(--accent-bright);
+    letter-spacing: 4px;
+    display: block;
+    margin: 1.5rem 0;
+    text-decoration: none;
+  }
+
+  .cta-phone:hover { color: var(--white); }
+
+  .cta-location {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: rgba(0,0,0,0.4);
+    border-top: 1px solid rgba(33,150,243,0.1);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  footer a { color: var(--accent-bright); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .stats-bar { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">P&B's Pressure Washing</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Columbia, SC &mdash; Serving the Midlands</div>
+  <h1>Bringing the<br><span>Shine Back</span></h1>
+  <p class="hero-tagline">Professionals bringing the shine back to your surfaces with the help of pretty boys. We wash it right, every time.</p>
+  <div class="hero-btns">
+    <a href="tel:8036746707" class="btn-primary">Call for a Free Quote</a>
+    <a href="https://www.instagram.com/prettyboy_pressure_washing/" target="_blank" class="btn-secondary">See Our Work ↗</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Satisfaction Guaranteed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">FREE</div>
+    <div class="stat-label">On-Site Quotes</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Available by Text</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">SC</div>
+    <div class="stat-label">Licensed & Local</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-eyebrow">What We Clean</div>
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-sub">From driveways to commercial buildings, we have the equipment and experience to make it shine.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <div class="service-name">Driveways</div>
+      <p class="service-desc">Oil stains, dirt, mildew &mdash; we blast it all away and restore your curb appeal.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧱</div>
+      <div class="service-name">Sidewalks & Curbs</div>
+      <p class="service-desc">Keep walkways safe and clean. We handle gum, grime, and algae buildup.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏗️</div>
+      <div class="service-name">Buildings</div>
+      <p class="service-desc">Commercial and residential building washing to restore your exterior's original look.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">☀️</div>
+      <div class="service-name">Awnings</div>
+      <p class="service-desc">Specialized soft washing for awnings so they look fresh without damage.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">Patios & Decks</div>
+      <p class="service-desc">Bring your outdoor living space back to life, ready for cookouts and company.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">And More</div>
+      <p class="service-desc">Not sure if we do it? Call us. If it needs washing, we probably handle it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<div id="why">
+  <div class="inner">
+    <div class="section-eyebrow">Why P&B's</div>
+    <h2 class="section-title">The Pretty Boy Difference</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-dot"></div>
+        <div>
+          <div class="why-title">Free, accurate quotes</div>
+          <p class="why-text">We come to you and assess the job in person so there are no surprises on the final bill.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-dot"></div>
+        <div>
+          <div class="why-title">Locally owned in Columbia</div>
+          <p class="why-text">We're your neighbors. We care about the work we do in our own community.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-dot"></div>
+        <div>
+          <div class="why-title">Professional equipment</div>
+          <p class="why-text">We bring everything we need &mdash; all we ask is access to a water hookup within 50 ft.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-dot"></div>
+        <div>
+          <div class="why-title">Flexible scheduling</div>
+          <p class="why-text">We work around your schedule to make the process as easy as possible for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT CTA -->
+<div class="cta-section" id="contact">
+  <div class="section-eyebrow">Ready to Shine?</div>
+  <h2 class="section-title">Get Your Free Quote Today</h2>
+  <p class="cta-location">📍 Serving Columbia & the Midlands</p>
+  <a href="tel:8036746707" class="cta-phone">803-674-6707</a>
+  <a href="tel:8036746707" class="btn-primary" style="font-size:1rem; padding: 1rem 2.5rem;">Call or Text Us Now</a>
+</div>
+
+<footer>
+  <p>&copy; 2025 P &amp; B's Pressure Washing &mdash; Columbia, SC &nbsp;|&nbsp;
+    <a href="https://www.instagram.com/prettyboy_pressure_washing/" target="_blank">@prettyboy_pressure_washing</a>
+  </p>
+</footer>
+
+</body>
+</html>
